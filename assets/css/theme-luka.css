@@ -268,6 +268,10 @@ body.theme-luka .visitor-card {
   box-shadow: 0 8px 22px var(--luka-shadow);
 }
 
+body.theme-luka .world-map-card {
+  transform: translateX(6px);
+}
+
 body.theme-luka .visitor-card-body {
   font-size: 13px;
   line-height: 1.6;
@@ -352,6 +356,23 @@ body.theme-luka .section-title {
 
 body.theme-luka .section-body p {
   margin: 0 0 14px;
+}
+
+body.theme-luka .section-item-icon {
+  margin-inline-end: 0.4em;
+}
+
+body.theme-luka .news-list {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+body.theme-luka .news-list li::marker {
+  color: var(--luka-accent);
+}
+
+body.theme-luka .news-list time {
+  margin-inline-end: 0.5em;
 }
 
 body.theme-luka .card {
@@ -608,7 +629,7 @@ body.theme-luka .pub-content .periodical {
   font-size: 14px;
 }
 
-body.theme-luka .oral-highlight {
+body.theme-luka .pub-highlight {
   color: #d32f2f;
 }
 
