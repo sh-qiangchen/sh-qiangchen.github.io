@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/font_sans_serif.css">
-  <link rel="stylesheet" href="assets/css/theme-luka.css">
+  <link rel="stylesheet" href="assets/css/theme-luka.css?v=2">
 </head>
 <body class="theme-luka">
   <nav class="top-nav">
@@ -60,43 +60,40 @@
           <!-- <a href="https://yourblog.example.com" title="Blog"><i class="fa-solid fa-rss"></i></a> -->
         </div>
 
-        <div class="visitor-card world-map-card">
-          <div class="visitor-card-body">
-            <div class="world-map-visual" role="img" aria-label="Visited locations: Shanghai, Hunan, Hong Kong, and Singapore">
-              <img class="world-map-img" src="assets/img/world-map-natural-earth.png" alt="" width="1440" height="720">
-              <span class="map-marker map-marker-shanghai" data-lat="31.2304" data-lon="121.4737" title="Shanghai, China"></span>
-              <span class="map-marker map-marker-hunan" data-lat="28.2282" data-lon="112.9388" title="Changsha, Hunan, China"></span>
-              <span class="map-marker map-marker-hong-kong" data-lat="22.3193" data-lon="114.1694" title="Hong Kong"></span>
-              <span class="map-marker map-marker-singapore" data-lat="1.3521" data-lon="103.8198" title="Singapore"></span>
-            </div>
+        <div class="profile-metrics">
+          <div class="world-map-visual" role="img" aria-label="Visited locations: Shanghai, Hunan, Hong Kong, and Singapore">
+            <img class="world-map-img" src="assets/img/world-map-natural-earth.png" alt="" width="1440" height="720">
+            <span class="map-marker map-marker-shanghai" data-lat="31.2304" data-lon="121.4737" title="Shanghai, China"></span>
+            <span class="map-marker map-marker-hunan" data-lat="28.2282" data-lon="112.9388" title="Changsha, Hunan, China"></span>
+            <span class="map-marker map-marker-hong-kong" data-lat="22.3193" data-lon="114.1694" title="Hong Kong"></span>
+            <span class="map-marker map-marker-singapore" data-lat="1.3521" data-lon="103.8198" title="Singapore"></span>
           </div>
-        </div>
 
-        <section class="visitor-card citation-card" aria-labelledby="citations-title"
-          data-citation-source="https://raw.githubusercontent.com/sh-qiangchen/sh-qiangchen.github.io/citation-data/citations.json">
-          <div class="citation-heading">
-            <h2 id="citations-title">Citations</h2>
-            <a href="https://scholar.google.com/citations?hl=en&amp;user=-8DdIhkAAAAJ">Google Scholar</a>
-          </div>
-          <p class="citation-status" role="status">Citation data is currently unavailable.</p>
-          <div data-citation-content hidden>
-            <div class="citation-total"><strong data-citation-total></strong> <span>Total citations</span></div>
-            <div data-citation-chart hidden>
-              <div class="citation-chart" role="group" aria-label="Citations by year">
-                <div class="citation-axis" aria-hidden="true"><span></span><span></span><span>0</span></div>
-                <div class="citation-plot">
-                  <svg class="citation-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                    <path class="citation-trail-area"></path>
-                    <path class="citation-trail-line" vector-effect="non-scaling-stroke"></path>
-                  </svg>
-                  <div class="citation-years"></div>
-                </div>
-              </div>
-              <div class="citation-detail" aria-live="polite"><span></span><strong></strong></div>
+          <section class="citation-card" aria-labelledby="citations-title"
+            data-citation-source="https://raw.githubusercontent.com/sh-qiangchen/sh-qiangchen.github.io/citation-data/citations.json">
+            <div class="citation-heading">
+              <h2 id="citations-title"><a href="https://scholar.google.com/citations?hl=en&amp;user=-8DdIhkAAAAJ" title="View on Google Scholar">Citations</a></h2>
+              <small class="citation-updated" hidden>Updated <time></time></small>
             </div>
-            <p class="citation-updated">Updated <time></time></p>
-          </div>
-        </section>
+            <p class="citation-status" role="status">Citation data is currently unavailable.</p>
+            <div data-citation-content hidden>
+              <div class="citation-total"><strong data-citation-total></strong> <span>Total citations</span></div>
+              <div data-citation-chart hidden>
+                <div class="citation-chart" role="group" aria-label="Citations by year">
+                  <div class="citation-axis" aria-hidden="true"><span></span><span></span><span>0</span></div>
+                  <div class="citation-plot">
+                    <svg class="citation-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                      <path class="citation-trail-area"></path>
+                      <path class="citation-trail-line" vector-effect="non-scaling-stroke"></path>
+                    </svg>
+                    <div class="citation-years"></div>
+                  </div>
+                </div>
+                <div class="citation-detail" aria-live="polite"><span></span><strong></strong></div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </header>
 
@@ -401,7 +398,7 @@
   </div>
 
   <script src="assets/js/scale.fix.js"></script>
-  <script src="assets/js/citations.js" defer></script>
+  <script src="assets/js/citations.js?v=2" defer></script>
   <script>
     (function() {
       const themeToggle = document.getElementById('themeToggle');

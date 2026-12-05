@@ -19,7 +19,7 @@
     const years = Array.from({ length: lastYear - startYear + 1 }, (_, index) => startYear + index);
     const peak = Math.max(...years.map(year => counts.get(year) ?? 0));
     const step = peak <= 10 ? 2 : 10;
-    const maximum = Math.max(step, Math.ceil(peak / step) * step);
+    const maximum = Math.max(step, Math.ceil(peak * 1.1 / step) * step);
     const chart = card.querySelector('[data-citation-chart]');
     const [topTick, middleTick] = chart.querySelectorAll('.citation-axis span');
     const yearButtons = chart.querySelector('.citation-years');
@@ -91,6 +91,7 @@
     timestamp.dateTime = updated.toISOString();
     timestamp.textContent = dateFormat.format(updated);
     renderChart(yearly);
+    timestamp.parentElement.hidden = false;
     card.querySelector('[data-citation-content]').hidden = false;
     status.hidden = true;
   }
