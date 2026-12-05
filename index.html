@@ -71,6 +71,32 @@
             </div>
           </div>
         </div>
+
+        <section class="visitor-card citation-card" aria-labelledby="citations-title"
+          data-citation-source="https://raw.githubusercontent.com/sh-qiangchen/sh-qiangchen.github.io/citation-data/citations.json">
+          <div class="citation-heading">
+            <h2 id="citations-title">Citations</h2>
+            <a href="https://scholar.google.com/citations?hl=en&amp;user=-8DdIhkAAAAJ">Google Scholar</a>
+          </div>
+          <p class="citation-status" role="status">Citation data is currently unavailable.</p>
+          <div data-citation-content hidden>
+            <div class="citation-total"><strong data-citation-total></strong> <span>Total citations</span></div>
+            <div data-citation-chart hidden>
+              <div class="citation-chart" role="group" aria-label="Citations by year">
+                <div class="citation-axis" aria-hidden="true"><span></span><span></span><span>0</span></div>
+                <div class="citation-plot">
+                  <svg class="citation-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path class="citation-trail-area"></path>
+                    <path class="citation-trail-line" vector-effect="non-scaling-stroke"></path>
+                  </svg>
+                  <div class="citation-years"></div>
+                </div>
+              </div>
+              <div class="citation-detail" aria-live="polite"><span></span><strong></strong></div>
+            </div>
+            <p class="citation-updated">Updated <time></time></p>
+          </div>
+        </section>
       </div>
     </header>
 
@@ -375,6 +401,7 @@
   </div>
 
   <script src="assets/js/scale.fix.js"></script>
+  <script src="assets/js/citations.js" defer></script>
   <script>
     (function() {
       const themeToggle = document.getElementById('themeToggle');

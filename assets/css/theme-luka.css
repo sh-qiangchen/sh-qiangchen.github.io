@@ -268,8 +268,173 @@ body.theme-luka .visitor-card {
   box-shadow: 0 8px 22px var(--luka-shadow);
 }
 
-body.theme-luka .world-map-card {
+body.theme-luka .world-map-card,
+body.theme-luka .citation-card {
   transform: translateX(6px);
+}
+
+body.theme-luka .citation-card {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+body.theme-luka .citation-heading,
+body.theme-luka .citation-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+body.theme-luka .citation-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--luka-text);
+}
+
+body.theme-luka .citation-heading a,
+body.theme-luka .citation-updated {
+  font-size: 11px;
+}
+
+body.theme-luka .citation-status,
+body.theme-luka .citation-updated {
+  margin: 6px 0 0;
+}
+
+body.theme-luka .citation-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 6px 0 12px;
+}
+
+body.theme-luka .citation-total strong {
+  font-size: 29px;
+  line-height: 1.15;
+}
+
+body.theme-luka .citation-total strong,
+body.theme-luka .citation-axis,
+body.theme-luka .citation-detail strong {
+  font-variant-numeric: tabular-nums;
+}
+
+body.theme-luka .citation-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  margin-bottom: 27px;
+}
+
+body.theme-luka .citation-axis,
+body.theme-luka .citation-plot {
+  position: relative;
+  height: 96px;
+}
+
+body.theme-luka .citation-axis {
+  display: grid;
+  align-content: space-between;
+  justify-items: end;
+  margin: -8px 0;
+  height: auto;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+body.theme-luka .citation-plot {
+  background:
+    linear-gradient(var(--luka-border), var(--luka-border)) top / 100% 1px no-repeat,
+    linear-gradient(var(--luka-border), var(--luka-border)) center / 100% 1px no-repeat,
+    linear-gradient(var(--luka-border), var(--luka-border)) bottom / 100% 1px no-repeat;
+}
+
+body.theme-luka .citation-trail,
+body.theme-luka .citation-years {
+  position: absolute;
+  inset: 0;
+}
+
+body.theme-luka .citation-trail {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+body.theme-luka .citation-trail-area {
+  fill: var(--luka-accent);
+  fill-opacity: 0.14;
+}
+
+body.theme-luka .citation-trail-line {
+  fill: none;
+  stroke: var(--luka-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.theme-luka .citation-years {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+body.theme-luka .citation-year {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--luka-secondary);
+  cursor: pointer;
+  font: inherit;
+}
+
+body.theme-luka .citation-year:disabled {
+  cursor: default;
+}
+
+body.theme-luka .citation-year span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding-top: 4px;
+  font-size: 11px;
+}
+
+body.theme-luka .citation-year:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: var(--citation-level);
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, 50%);
+  border: 1px solid var(--luka-social-bg);
+  border-radius: 50%;
+  background: var(--luka-accent);
+}
+
+body.theme-luka .citation-year[aria-pressed="true"] {
+  color: var(--luka-text);
+  font-weight: 600;
+}
+
+body.theme-luka .citation-year[aria-pressed="true"]::before {
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 3px var(--luka-border);
+}
+
+body.theme-luka .citation-detail {
+  border-top: 1px solid var(--luka-border);
+  padding-top: 5px;
 }
 
 body.theme-luka .visitor-card-body {

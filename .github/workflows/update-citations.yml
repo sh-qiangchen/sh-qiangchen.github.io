@@ -1,0 +1,50 @@
+name: Update citation counts
+
+on:
+  schedule:
+    - cron: '27 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-citations.yml'
+      - 'scripts/update_citations.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: citation-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Fetch Google Scholar citations
+        env:
+          SCHOLAR_AUTHOR_ID: '-8DdIhkAAAAJ'
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: python3 scripts/update_citations.py "$RUNNER_TEMP/citations.json"
+
+      - name: Publish citation data
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/citation-data >/dev/null; then
+            git fetch --no-tags origin refs/heads/citation-data
+            git switch -c citation-data FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            git switch --orphan citation-data
+          fi
+
+          cp -- "$RUNNER_TEMP/citations.json" citations.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- citations.json
+          git commit -m "Refresh citation counts"
+          git push origin HEAD:refs/heads/citation-data
