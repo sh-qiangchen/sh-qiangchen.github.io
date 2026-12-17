@@ -82,34 +82,11 @@ body.theme-luka a {
   text-decoration: none;
 }
 
-body.theme-luka .local-icon {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  background-color: currentColor;
-  -webkit-mask-image: var(--icon-mask);
-  mask-image: var(--icon-mask);
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-}
-
 body.theme-luka .svg-icon {
   display: block;
   width: 1em;
   height: 1em;
   fill: currentColor;
-}
-
-body.theme-luka .icon-moon {
-  --icon-mask: url("../img/icon-moon.svg");
-}
-
-body.theme-luka .icon-sun {
-  --icon-mask: url("../img/icon-sun.svg");
 }
 
 body.theme-luka a:hover {
@@ -146,6 +123,8 @@ body.theme-luka .nav-left a {
 }
 
 body.theme-luka .theme-toggle {
+  display: inline-grid;
+  place-items: center;
   border: none;
   background: transparent;
   color: var(--luka-text);
@@ -155,6 +134,11 @@ body.theme-luka .theme-toggle {
   cursor: pointer;
   font-size: 18px;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+:root:not([data-theme="dark"]) body.theme-luka .theme-icon-sun,
+:root[data-theme="dark"] body.theme-luka .theme-icon-moon {
+  display: none;
 }
 
 body.theme-luka .theme-toggle:hover {
@@ -876,6 +860,12 @@ body.theme-luka h3,
 body.theme-luka h4,
 body.theme-luka strong {
   color: var(--luka-text);
+}
+
+@media (min-width: 1081px) {
+  body.theme-luka #about .section-body {
+    margin-inline-end: -10px;
+  }
 }
 
 @media (min-width: 1081px) and (max-height: 980px) {
