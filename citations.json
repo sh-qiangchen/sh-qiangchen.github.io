@@ -1,5 +1,5 @@
 {
-  "total": 100,
+  "total": 101,
   "yearly": [
     {
       "year": 2020,
@@ -27,8 +27,8 @@
     },
     {
       "year": 2026,
-      "citations": 53
+      "citations": 54
     }
   ],
-  "updatedAt": "2026-12-24T07:32:01+00:00"
+  "updatedAt": "2026-12-25T07:45:56+00:00"
 }
